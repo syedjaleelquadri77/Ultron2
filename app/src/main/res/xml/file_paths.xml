@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="generated_images" path="ultron_images/" />
+    <files-path name="saved_images" path="ultron_gallery/" />
+</paths>

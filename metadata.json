@@ -1,0 +1,6 @@
+{
+  "name": "Ultron",
+  "description": "Futuristic glassmorphism Android AI assistant powered by Gemini via Firebase AI Logic, featuring streaming chat, voice assistant, image generation, grounded web search, code assistant, opt-in memory, and Cloud Firestore sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

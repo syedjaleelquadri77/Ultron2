@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Ultron</string>
+    <string name="ultron_brand_title">ULTRON</string>
+    <string name="ultron_tagline">Neural Personal Assistant</string>
+    <string name="welcome_message">Hello, I\'m ULTRON. How can I help you?</string>
+    <string name="auth_subtitle">Sign in with Google to synchronize conversations, opt-in memory, and personal assistant tasks securely across your devices.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="chat_input_placeholder">Ask ULTRON anything...</string>
+    <string name="voice_tap_to_speak">Tap Orb to Speak</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="voice_thinking">Processing neural response…</string>
+    <string name="voice_speaking">ULTRON is speaking…</string>
+    <string name="voice_stop_speaking">Stop Speaking</string>
+    <string name="voice_mic_consent_note">Microphone activates only when you tap to speak.</string>
+    <string name="image_gen_placeholder">Describe the image you want ULTRON to create…</string>
+    <string name="image_gen_billing_notice">Image generation uses Gemini Nano Banana 2.1 via Firebase AI Logic and may require a Firebase Blaze plan or active image quota.</string>
+    <string name="search_placeholder">Search live web information with ULTRON…</string>
+    <string name="code_placeholder">Describe what you want to build, explain, or debug…</string>
+    <string name="code_safety_notice">ULTRON never executes untrusted code automatically.</string>
+    <string name="memory_privacy_notice">Opt-in only. ULTRON never stores sensitive personal information without your explicit consent.</string>
+    <string name="about_ultron_description">ULTRON is a native Android AI personal assistant powered by Gemini via Firebase AI Logic, with Cloud Firestore sync, Google Sign-In, on-device speech recognition, and customizable talk-back voice controls.</string>
+</resources>

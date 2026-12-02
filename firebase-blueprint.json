@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated ULTRON user profile and assistant preferences synced in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching the document ID." },
+        "displayName": { "type": "string", "description": "Display name shown in profile and welcome greeting." },
+        "memoryEnabled": { "type": "boolean", "description": "Whether opt-in ULTRON personal memory is active." },
+        "voiceGender": { "type": "string", "enum": ["female", "male", "default"], "description": "Preferred Android TTS voice gender." },
+        "speechSpeed": { "type": "number", "description": "Android TTS speech rate between 0.5 and 2.0." },
+        "languageCode": { "type": "string", "description": "BCP-47 language code such as en-US." },
+        "themeMode": { "type": "string", "enum": ["obsidian", "nebula", "midnight"], "description": "Selected futuristic glass theme accent." },
+        "autoTalkBack": { "type": "boolean", "description": "Automatically speak replies in hands-free personal assistant mode." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "memoryEnabled", "voiceGender", "speechSpeed", "languageCode", "themeMode", "autoTalkBack", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A synchronized conversation thread across chat, voice, web search, or code assistant modes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "User-editable conversation title." },
+        "mode": { "type": "string", "enum": ["chat", "voice", "search", "code"], "description": "Primary assistant mode for this thread." },
+        "lastMessagePreview": { "type": "string", "description": "Short preview of the latest message." },
+        "messageCount": { "type": "integer", "description": "Total messages in this conversation." },
+        "pinned": { "type": "boolean", "description": "Whether the conversation is pinned." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "mode", "lastMessagePreview", "messageCount", "pinned", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single WhatsApp-style chat bubble message inside a user conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "conversationId": { "type": "string", "description": "Parent conversation document ID." },
+        "role": { "type": "string", "enum": ["user", "assistant"], "description": "Sender role." },
+        "content": { "type": "string", "description": "Message text, Markdown, or generated code content." },
+        "mode": { "type": "string", "enum": ["chat", "voice", "search", "code"], "description": "Mode under which this message was created." },
+        "reaction": { "type": "string", "description": "Optional emoji reaction selected by user." },
+        "sources": { "type": "array", "description": "Optional list of verified web grounding source objects (title, url)." },
+        "codeLanguage": { "type": "string", "description": "Optional programming language label for code responses." },
+        "actionSummary": { "type": "string", "description": "Optional summary of personal assistant voice action executed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "conversationId", "role", "content", "mode", "createdAt", "updatedAt"]
+    },
+    "UserMemory": {
+      "title": "UserMemory",
+      "description": "Explicitly user-approved personal preference or context stored only when memory is enabled.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "category": { "type": "string", "enum": ["preference", "profile", "work", "routine", "custom"], "description": "Memory category." },
+        "content": { "type": "string", "description": "Approved memory text." },
+        "approved": { "type": "boolean", "description": "Explicit user consent flag." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "category", "content", "approved", "createdAt", "updatedAt"]
+    },
+    "AssistantTask": {
+      "title": "AssistantTask",
+      "description": "Personal assistant task, reminder, note, or routine created via voice commands or dashboard.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Task or reminder title." },
+        "notes": { "type": "string", "description": "Additional details." },
+        "category": { "type": "string", "enum": ["task", "reminder", "note", "routine"], "description": "Item type." },
+        "dueLabel": { "type": "string", "description": "Human-readable time or due label." },
+        "completed": { "type": "boolean", "description": "Completion state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "notes", "category", "dueLabel", "completed", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User-owned ULTRON profile and assistant preferences."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User-owned conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user's conversation."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/UserMemory" },
+      "description": "User-approved opt-in personal memories."
+    },
+    "/users/{userId}/assistantTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AssistantTask" },
+      "description": "User-owned personal assistant tasks, reminders, and notes."
+    }
+  }
+}
